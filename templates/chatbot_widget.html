@@ -1,0 +1,293 @@
+<div id="chatbot-toggle" class="orb-glow">
+    <div class="orb-core">AASK</div>
+</div>
+
+<div id="chatbot-container">
+    <div id="chatbot-header">
+        AASK AI Assistant
+    </div>
+
+    <div id="chatbot-messages"></div>
+
+    <div id="chatbot-input-area">
+        <input 
+            type="text" 
+            id="chatbot-input" 
+            placeholder="Ask about your portfolio..." 
+            autocomplete="off"
+        >
+        <button id="chatbot-send">Send</button>
+    </div>
+</div>
+
+<style>
+/* CSS Variables for a cohesive UI */
+:root {
+    --neon-accent: #00ffa3; 
+    --bg-glass: rgba(10, 25, 41, 0.85); 
+    --border-glass: rgba(0, 255, 163, 0.2);
+    --text-main: #e0f2fe;
+}
+
+/* The Floating Orb Trigger */
+#chatbot-toggle {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+}
+
+/* Tooltip on Hover */
+#chatbot-toggle::before {
+    content: "Ask AI";
+    position: absolute;
+    right: 80px;
+    background: var(--bg-glass);
+    color: var(--neon-accent);
+    padding: 6px 14px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: bold;
+    border: 1px solid var(--neon-accent);
+    opacity: 0;
+    transition: 0.3s;
+    pointer-events: none;
+    white-space: nowrap;
+}
+#chatbot-toggle:hover::before { opacity: 1; }
+
+.orb-glow {
+    background: radial-gradient(circle, var(--neon-accent) 0%, rgba(0, 255, 163, 0) 70%);
+    box-shadow: 0 0 25px var(--neon-accent);
+    animation: pulse-glow 3s infinite;
+}
+
+.orb-core {
+    width: 45px;
+    height: 45px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 900;
+    color: #051923;
+    box-shadow: 0 0 15px white;
+    letter-spacing: 1px;
+}
+
+@keyframes pulse-glow {
+    0% { transform: scale(1); box-shadow: 0 0 20px var(--neon-accent); }
+    50% { transform: scale(1.1); box-shadow: 0 0 35px var(--neon-accent); }
+    100% { transform: scale(1); box-shadow: 0 0 20px var(--neon-accent); }
+}
+
+/* Chatbot Container Window */
+#chatbot-container {
+    position: fixed;
+    bottom: 110px;
+    right: 30px;
+    width: 360px;
+    height: 550px;
+    background: var(--bg-glass);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid var(--border-glass);
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 9999;
+}
+
+#chatbot-header {
+    background: rgba(0, 255, 163, 0.1);
+    color: var(--neon-accent);
+    padding: 20px;
+    font-size: 14px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-bottom: 1px solid var(--border-glass);
+}
+
+#chatbot-messages {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Custom Scrollbar */
+#chatbot-messages::-webkit-scrollbar { width: 4px; }
+#chatbot-messages::-webkit-scrollbar-thumb { background: var(--border-glass); border-radius: 10px; }
+
+.chat-message {
+    padding: 12px 16px;
+    border-radius: 15px;
+    font-size: 14px;
+    line-height: 1.5;
+    max-width: 85%;
+    word-wrap: break-word;
+}
+
+.user-message {
+    background: var(--neon-accent);
+    color: #051923;
+    align-self: flex-end;
+    border-bottom-right-radius: 2px;
+    font-weight: 600;
+}
+
+.bot-message {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-main);
+    align-self: flex-start;
+    border-bottom-left-radius: 2px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#chatbot-input-area {
+    display: flex;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.3);
+    gap: 10px;
+    border-top: 1px solid var(--border-glass);
+}
+
+#chatbot-input {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-glass);
+    border-radius: 10px;
+    padding: 12px;
+    color: white;
+    outline: none;
+}
+
+#chatbot-send {
+    background: var(--neon-accent);
+    color: #051923;
+    border: none;
+    border-radius: 10px;
+    padding: 0 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#chatbot-send:hover {
+    background: white;
+    box-shadow: 0 0 15px white;
+}
+</style>
+
+<script>
+const toggleBtn = document.getElementById("chatbot-toggle");
+const chatContainer = document.getElementById("chatbot-container");
+const msgArea = document.getElementById("chatbot-messages");
+const inputField = document.getElementById("chatbot-input");
+const sendBtn = document.getElementById("chatbot-send");
+
+// 1. Toggle & Stop Propagation (So the window listener doesn't close it immediately)
+toggleBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (chatContainer.style.display === "flex") {
+        chatContainer.style.display = "none";
+    } else {
+        chatContainer.style.display = "flex";
+        inputField.focus();
+    }
+});
+
+// 2. Close when clicking anywhere else on the screen
+window.addEventListener("click", (e) => {
+    if (!chatContainer.contains(e.target) && !toggleBtn.contains(e.target)) {
+        chatContainer.style.display = "none";
+    }
+});
+
+// 3. Prevent clicks inside the chat from closing the window
+chatContainer.addEventListener("click", (e) => {
+    e.stopPropagation();
+});
+
+// 4. Message Adding Logic
+function addMessage(message, className) {
+    const div = document.createElement("div");
+    div.classList.add("chat-message", className);
+    div.innerText = message;
+    msgArea.appendChild(div);
+    msgArea.scrollTop = msgArea.scrollHeight;
+}
+
+// 5. Send Message Function
+async function handleSendMessage() {
+    const message = inputField.value.trim();
+    if (!message) return;
+
+    addMessage(message, "user-message");
+    inputField.value = "";
+
+    const formData = new FormData();
+    formData.append("message", message);
+
+    try {
+        const response = await fetch("/chatbot/ask/", {
+            method: "POST",
+            body: formData,
+            headers: {
+                "X-CSRFToken": getCookie("csrftoken")
+            }
+        });
+
+        if (response.ok) {
+            const data = await response.json();
+            addMessage(data.reply, "bot-message");
+        } else {
+            addMessage("AI is busy. Try again later.", "bot-message");
+        }
+    } catch (error) {
+        addMessage("Connection error.", "bot-message");
+    }
+}
+
+// 6. Event Listeners for Send and Enter
+sendBtn.addEventListener("click", handleSendMessage);
+
+inputField.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+        e.preventDefault();
+        handleSendMessage();
+    }
+});
+
+// CSRF Cookie Helper
+function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+        const cookies = document.cookie.split(';');
+        for (let i = 0; i < cookies.length; i++) {
+            const cookie = cookies[i].trim();
+            if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                break;
+            }
+        }
+    }
+    return cookieValue;
+}
+</script>

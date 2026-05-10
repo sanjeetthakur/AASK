@@ -1,0 +1,364 @@
+@import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Space+Grotesk:wght@400;500;700&display=swap");
+
+:root {
+    --bg-main: #070b14;
+    --bg-accent: #0f1b36;
+    --panel: rgba(12, 20, 40, 0.72);
+    --panel-strong: rgba(14, 27, 52, 0.92);
+    --text: #dff4ff;
+    --muted: #8fb3c7;
+    --line: rgba(105, 173, 255, 0.25);
+    --brand: #26d0ff;
+    --brand-2: #42f5b9;
+    --danger: #ff5d7b;
+    --success: #35f4a0;
+    --warning: #ffd166;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Space Grotesk", "Segoe UI", sans-serif;
+    color: var(--text);
+    background:
+        radial-gradient(circle at 12% 10%, rgba(38, 208, 255, 0.18), transparent 45%),
+        radial-gradient(circle at 88% 22%, rgba(66, 245, 185, 0.16), transparent 42%),
+        linear-gradient(140deg, var(--bg-main), var(--bg-accent));
+    min-height: 100vh;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.9rem 1.4rem;
+    background: rgba(6, 13, 26, 0.75);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+}
+
+.brand {
+    font-family: "Orbitron", "Space Grotesk", sans-serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--text);
+    letter-spacing: 1px;
+    text-shadow: 0 0 18px rgba(38, 208, 255, 0.45);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+}
+
+.topbar nav a,
+.topbar .inline-form button {
+    color: var(--text);
+    text-decoration: none;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    padding: 0.42rem 0.7rem;
+    transition: all 0.22s ease;
+}
+
+.topbar nav a:hover,
+.topbar .inline-form button:hover {
+    border-color: rgba(38, 208, 255, 0.55);
+    background: rgba(38, 208, 255, 0.1);
+}
+
+.container {
+    max-width: 1100px;
+    margin: 1.3rem auto 2rem;
+    padding: 0 1rem 1.5rem;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 1.05rem 1.15rem;
+    box-shadow: 0 20px 40px rgba(1, 8, 20, 0.4);
+    margin-bottom: 1rem;
+    backdrop-filter: blur(8px);
+    animation: panel-in 420ms ease;
+}
+
+.grid {
+    display: grid;
+    gap: 1rem;
+}
+
+.two-col {
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}
+
+.four-col {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+
+.three-col {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.btn,
+button {
+    background: linear-gradient(120deg, rgba(38, 208, 255, 0.85), rgba(66, 245, 185, 0.85));
+    color: #04111f;
+    border: 1px solid rgba(66, 245, 185, 0.3);
+    border-radius: 11px;
+    padding: 0.58rem 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    margin-right: 0.5rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn:hover,
+button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(38, 208, 255, 0.22);
+    filter: brightness(1.03);
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+    transform: none;
+}
+
+input {
+    border: 1px solid rgba(143, 179, 199, 0.45);
+    border-radius: 10px;
+    padding: 0.56rem 0.66rem;
+    color: var(--text);
+    background: rgba(7, 15, 31, 0.85);
+}
+
+input:focus {
+    outline: none;
+    border-color: rgba(38, 208, 255, 0.75);
+    box-shadow: 0 0 0 3px rgba(38, 208, 255, 0.12);
+}
+
+.inline-form.spaced {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.hero {
+    background: linear-gradient(140deg, rgba(10, 26, 52, 0.9), rgba(8, 38, 48, 0.76));
+}
+
+.live-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+}
+
+.live-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    border: 1px solid rgba(53, 244, 160, 0.5);
+    border-radius: 999px;
+    padding: 0.26rem 0.72rem;
+    color: var(--success);
+    font-size: 0.84rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.live-badge::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--success);
+    box-shadow: 0 0 12px rgba(53, 244, 160, 0.95);
+    animation: pulse 1.4s infinite;
+}
+
+.kpi-card {
+    min-height: 100px;
+}
+
+.kpi-card h3,
+.kpi-card strong {
+    margin: 0;
+    color: #bfe0f1;
+    font-size: 0.95rem;
+}
+
+.kpi-value {
+    margin: 0.45rem 0 0;
+    font-family: "Orbitron", "Space Grotesk", sans-serif;
+    font-size: 1.12rem;
+    letter-spacing: 0.02em;
+}
+
+.kpi-pos {
+    color: var(--success);
+}
+
+.kpi-neg {
+    color: var(--danger);
+}
+
+.kpi-neutral {
+    color: var(--warning);
+}
+
+.trade-actions {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+}
+
+.buy-btn {
+    background: linear-gradient(120deg, rgba(53, 244, 160, 0.92), rgba(66, 245, 185, 0.85));
+}
+
+.sell-btn {
+    background: linear-gradient(120deg, rgba(255, 93, 123, 0.95), rgba(255, 132, 157, 0.9));
+    color: #280511;
+    border-color: rgba(255, 93, 123, 0.5);
+}
+
+#trade-result {
+    min-height: 1.25rem;
+    margin-top: 0.75rem;
+    font-weight: 600;
+}
+
+#trade-result.ok {
+    color: var(--success);
+}
+
+#trade-result.err {
+    color: var(--danger);
+}
+
+canvas {
+    max-height: 320px;
+}
+
+.chart-box {
+    position: relative;
+    height: 320px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    border-bottom: 1px solid rgba(143, 179, 199, 0.25);
+    text-align: left;
+    padding: 0.6rem 0.3rem;
+    font-size: 0.95rem;
+}
+
+th {
+    color: #b2d6e8;
+    font-weight: 600;
+}
+
+.auth-panel {
+    max-width: 420px;
+    margin: 2rem auto;
+    background: var(--panel-strong);
+}
+
+.messages {
+    list-style: none;
+    padding: 0;
+}
+
+.messages li {
+    background: rgba(38, 208, 255, 0.08);
+    border: 1px solid rgba(38, 208, 255, 0.45);
+    padding: 0.5rem 0.7rem;
+    margin-bottom: 0.6rem;
+    border-radius: 8px;
+}
+
+.stat {
+    padding: 0.7rem;
+    border-radius: 12px;
+    border: 1px solid rgba(38, 208, 255, 0.2);
+    background: rgba(6, 16, 32, 0.62);
+}
+
+#leaderboard-list {
+    margin: 0;
+    padding-left: 1.2rem;
+}
+
+#leaderboard-list li {
+    margin-bottom: 0.35rem;
+    color: #c7e5f4;
+}
+
+@keyframes panel-in {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.18);
+        opacity: 0.7;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@media (max-width: 640px) {
+    .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+
+    .trade-actions {
+        width: 100%;
+    }
+
+    .trade-actions button {
+        flex: 1;
+    }
+}

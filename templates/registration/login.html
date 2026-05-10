@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Login | AASK{% endblock %}
+{% block content %}
+<section class="panel auth-panel">
+    <h1>Login to AASK</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Login</button>
+    </form>
+    <p>No account? <a href="{% url 'register' %}">Create one</a></p>
+</section>
+{% endblock %}

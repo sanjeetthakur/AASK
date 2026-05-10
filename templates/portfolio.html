@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Portfolio | AASK{% endblock %}
+{% block content %}
+<section class="panel">
+    <div class="live-row">
+        <h1>Portfolio Dashboard</h1>
+        <span class="live-badge" id="portfolio-live-status">LIVE</span>
+    </div>
+    <p class="muted" id="portfolio-updated-at">Syncing portfolio stream...</p>
+    <div id="portfolio-summary" class="grid four-col"></div>
+</section>
+
+<section class="panel">
+    <h2>Holdings</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Symbol</th>
+                <th>Quantity</th>
+                <th>Current Price</th>
+                <th>Market Value</th>
+            </tr>
+        </thead>
+        <tbody id="holdings-body"></tbody>
+    </table>
+</section>
+
+<section class="panel">
+    <h2>Transaction History</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Time</th>
+                <th>Type</th>
+                <th>Symbol</th>
+                <th>Qty</th>
+                <th>Price</th>
+            </tr>
+        </thead>
+        <tbody id="transactions-body"></tbody>
+    </table>
+</section>
+
+<script src="{% static 'js/portfolio.js' %}"></script>
+{% endblock %}

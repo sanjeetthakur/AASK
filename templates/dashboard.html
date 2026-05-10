@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Dashboard | AASK{% endblock %}
+{% block content %}
+<section class="panel hero">
+    <div class="live-row">
+        <h1>Welcome, {{ request.user.username }}</h1>
+        <span class="live-badge" id="dash-live-status">LIVE</span>
+    </div>
+    <p class="muted">AASK is an educational simulation platform. No real money is traded.</p>
+    <p class="muted" id="dash-updated-at">Initializing market feed...</p>
+</section>
+
+<section class="grid three-col" id="dash-kpi-grid">
+    <article class="panel stat kpi-card">
+        <h3>Wallet Balance</h3>
+        <p class="kpi-value" id="kpi-wallet">INR {{ profile.balance }}</p>
+    </article>
+    <article class="panel stat kpi-card">
+        <h3>Portfolio Value</h3>
+        <p class="kpi-value" id="kpi-current-value">INR 0.00</p>
+    </article>
+    <article class="panel stat kpi-card">
+        <h3>Net P/L</h3>
+        <p class="kpi-value" id="kpi-pl">INR 0.00</p>
+    </article>
+</section>
+
+<section class="grid two-col">
+    <article class="panel">
+        <h2>Quick Actions</h2>
+        <a class="btn" href="{% url 'stock-search' %}">Search Stocks</a>
+        <a class="btn" href="{% url 'portfolio-page' %}">View Portfolio</a>
+    </article>
+    <article class="panel">
+        <h2>Leaderboard</h2>
+        <ul id="leaderboard-list"></ul>
+    </article>
+</section>
+<script src="{% static 'js/dashboard.js' %}"></script>
+{% endblock %}

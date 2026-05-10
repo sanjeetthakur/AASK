@@ -1,0 +1,39 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}AASK{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header class="topbar">
+        <a href="{% url 'dashboard' %}" class="brand">AASK</a>
+        <nav>
+            {% if user.is_authenticated %}
+                <a href="{% url 'stock-search' %}">Stocks</a>
+                <a href="{% url 'portfolio-page' %}">Portfolio</a>
+                <form class="inline-form" method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">Logout</button></form>
+            {% else %}
+                <a href="{% url 'login' %}">Login</a>
+                <a href="{% url 'register' %}">Register</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main class="container">
+        {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}
+                    <li>{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+{% include "chatbot_widget.html" %}
+
+</body>
+</html>

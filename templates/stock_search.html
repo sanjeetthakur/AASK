@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Stock Search | AASK{% endblock %}
+{% block content %}
+<section class="panel">
+    <h1>Stock Search & Analysis</h1>
+    <p class="muted">Enter NSE symbol and simulate futuristic virtual trades.</p>
+    <form id="stock-form" class="inline-form spaced">
+        <input id="symbol" type="text" placeholder="e.g. TCS or RELIANCE" required>
+        <button type="submit">Fetch Data</button>
+    </form>
+    <p id="stock-price" class="muted"></p>
+</section>
+
+<section class="grid two-col">
+    <article class="panel">
+        <h2>Line Chart (Close Price)</h2>
+        <div class="chart-box">
+            <canvas id="line-chart"></canvas>
+        </div>
+    </article>
+    <article class="panel">
+        <h2>OHLC Snapshot</h2>
+        <div class="chart-box">
+            <canvas id="candlestick-chart"></canvas>
+        </div>
+    </article>
+</section>
+
+<section class="panel">
+    <h2>Trade</h2>
+    <form id="trade-form" class="inline-form spaced" onsubmit="return false;">
+        <input id="trade-qty" type="number" min="1" value="1" required>
+        <div class="trade-actions">
+            <button type="button" id="buy-btn" class="buy-btn">Buy</button>
+            <button type="button" id="sell-btn" class="sell-btn">Sell</button>
+        </div>
+    </form>
+    <p id="trade-result" class="muted"></p>
+</section>
+
+<section class="panel">
+    <h2>AI Insight</h2>
+    <p id="ai-insight" class="muted">Search a stock to get educational trend analysis.</p>
+</section>
+
+<script src="{% static 'js/stock_search.js' %}"></script>
+{% endblock %}

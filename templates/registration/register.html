@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Register | AASK{% endblock %}
+{% block content %}
+<section class="panel auth-panel">
+    <h1>Create AASK Account</h1>
+    <p class="muted">Every new user starts with ₹10,00,000 virtual funds.</p>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Register</button>
+    </form>
+    <p>Already registered? <a href="{% url 'login' %}">Login</a></p>
+</section>
+{% endblock %}
